@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://azhar443.github.io/bahrain-gold-tracker/sitemap.xml

@@ -6,11 +6,18 @@ with a weight calculator.
 
 Built for Azhar, Bahrain.
 
+**Live site:** https://azhar443.github.io/bahrain-gold-tracker/
+
 ## Features
 
 - Live XAU spot price in USD per troy ounce and per gram
 - Bahrain dinar (BHD) price per gram by karat (24K / 22K / 21K / 18K)
-- Calculator: weight in grams × karat → spot value in BHD
+- Per-tola prices alongside per-gram
+- Calculator: weight in grams × karat, with optional making charge (%)
+- Price alert when 22K falls to a target BD/gram (while the page is open)
+- Share button to send the current price to anyone
+- Price history chart stored on the visitor's device
+- Silver (XAG) spot price
 - English ⇄ Urdu toggle (with right-to-left layout)
 - Auto-refresh every 60 seconds
 
@@ -42,6 +49,5 @@ investment advice.
 
 ## Roadmap
 
-- [ ] Price history chart
-- [ ] Price alerts (e.g. notify when 22K drops below a target)
-- [ ] Silver (XAG) tracking
+- [ ] Server-side price history
+- [ ] Push price alerts

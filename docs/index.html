@@ -3,8 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Bahrain Gold Tracker</title>
-  <meta name="description" content="Live gold price in Bahrain dinar by karat, in English and Urdu." />
+  <title>Bahrain Gold Tracker — Live Gold Price in BD</title>
+  <meta name="description" content="Live gold price in Bahrain dinar by karat (24K, 22K, 21K, 18K), per gram and per tola, with calculator and price alert. English / Urdu." />
+  <meta property="og:title" content="Bahrain Gold Tracker" />
+  <meta property="og:description" content="Live gold price in Bahrain dinar by karat, per gram and per tola." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥇</text></svg>" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -20,35 +24,59 @@
     <section class="hero card">
       <p class="label" data-en="Gold (XAU) per troy ounce" data-ur="سونا فی ٹرائے اونس">Gold (XAU) per troy ounce</p>
       <div class="price" id="ouncePrice">—</div>
-      <p class="muted"><span id="gramPrice">—</span> <span data-en="per gram (24K)" data-ur="فی گرام (24K)">per gram (24K)</span></p>
+      <p class="muted"><span id="gramPrice">—</span> <span data-en="per gram (24K)" data-ur="فی گرام (24K)">per gram (24K)</span>
+        · <span id="tolaPrice">—</span> <span data-en="per tola (24K)" data-ur="فی تولہ (24K)">per tola (24K)</span></p>
       <p class="muted small" id="updated">Loading…</p>
-      <button id="refreshBtn" type="button" data-en="Refresh" data-ur="تازہ کریں">Refresh</button>
+      <div class="row">
+        <button id="refreshBtn" type="button" data-en="Refresh" data-ur="تازہ کریں">Refresh</button>
+        <button id="shareBtn" type="button" class="ghost" data-en="Share price" data-ur="قیمت شیئر کریں">Share price</button>
+      </div>
     </section>
 
     <section class="grid" id="karatGrid" aria-live="polite"></section>
 
     <section class="card">
+      <h2 data-en="Price history (this device)" data-ur="قیمت کی ہسٹری (اس ڈیوائس پر)">Price history (this device)</h2>
+      <canvas id="chart" width="800" height="220" aria-label="Gold price chart"></canvas>
+      <p class="muted small" id="chartNote"></p>
+    </section>
+
+    <section class="card">
       <h2 data-en="Calculator" data-ur="کیلکولیٹر">Calculator</h2>
-      <label>
-        <span data-en="Weight (grams)" data-ur="وزن (گرام)">Weight (grams)</span>
-        <input id="grams" type="number" min="0" step="0.01" value="10" />
-      </label>
-      <label>
-        <span data-en="Karat" data-ur="قیراط">Karat</span>
-        <select id="karat">
-          <option>24</option><option selected>22</option><option>21</option><option>18</option>
-        </select>
-      </label>
+      <label><span data-en="Weight (grams)" data-ur="وزن (گرام)">Weight (grams)</span>
+        <input id="grams" type="number" min="0" step="0.01" value="10" /></label>
+      <label><span data-en="Karat" data-ur="قیراط">Karat</span>
+        <select id="karat"><option>24</option><option selected>22</option><option>21</option><option>18</option></select></label>
+      <label><span data-en="Making charge (%)" data-ur="بنائی چارج (%)">Making charge (%)</span>
+        <input id="making" type="number" min="0" step="0.5" value="0" /></label>
       <p class="result" id="calcResult">—</p>
-      <p class="muted small" data-en="Spot value only. Shop prices may include making charges and premiums."
-         data-ur="یہ صرف اسپاٹ قیمت ہے۔ دکان کی قیمت میں بنائی اور پریمیم شامل ہو سکتا ہے۔">
-        Spot value only. Shop prices may include making charges and premiums.</p>
+      <p class="muted small" id="calcDetail"></p>
+    </section>
+
+    <section class="card">
+      <h2 data-en="Price alert" data-ur="قیمت الرٹ">Price alert</h2>
+      <p class="muted small" data-en="Tell me when 22K falls to or below your target (BD per gram). Works while this page is open."
+         data-ur="جب 22K آپ کے ہدف (BD فی گرام) پر یا اس سے نیچے آئے تو بتائیں۔ یہ صفحہ کھلا ہونے پر کام کرتا ہے۔">
+        Tell me when 22K falls to or below your target (BD per gram). Works while this page is open.</p>
+      <label><span data-en="Target BD / gram (22K)" data-ur="ہدف BD / گرام (22K)">Target BD / gram (22K)</span>
+        <input id="alertTarget" type="number" min="0" step="0.01" placeholder="40.00" /></label>
+      <div class="row">
+        <button id="alertBtn" type="button" data-en="Set alert" data-ur="الرٹ لگائیں">Set alert</button>
+        <button id="alertClear" type="button" class="ghost" data-en="Clear" data-ur="ختم کریں">Clear</button>
+      </div>
+      <p class="muted small" id="alertStatus"></p>
+    </section>
+
+    <section class="card">
+      <h2 data-en="Silver (XAG)" data-ur="چاندی (XAG)">Silver (XAG)</h2>
+      <p class="result small-result" id="silverPrice">—</p>
+      <p class="muted small" id="silverGram"></p>
     </section>
 
     <footer class="muted small">
-      <span data-en="Data: Gold-API.com · USD/BHD 0.376 · Not investment advice."
-            data-ur="ڈیٹا: Gold-API.com · USD/BHD 0.376 · یہ سرمایہ کاری کا مشورہ نہیں ہے۔">
-        Data: Gold-API.com · USD/BHD 0.376 · Not investment advice.</span>
+      <span data-en="Data: Gold-API.com · USD/BHD 0.376 · Spot value only; shop prices may include making charges and premiums. Not investment advice."
+            data-ur="ڈیٹا: Gold-API.com · USD/BHD 0.376 · یہ صرف اسپاٹ قیمت ہے؛ دکان کی قیمت میں بنائی اور پریمیم شامل ہو سکتا ہے۔ یہ سرمایہ کاری کا مشورہ نہیں ہے۔">
+        Data: Gold-API.com · USD/BHD 0.376 · Spot value only; shop prices may include making charges and premiums. Not investment advice.</span>
     </footer>
   </main>
   <script src="app.js"></script>

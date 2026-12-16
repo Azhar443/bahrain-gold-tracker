@@ -20,3 +20,7 @@ label { display:block; margin:14px 0; color:var(--muted); }
 input, select { display:block; width:100%; margin-top:6px; padding:12px; border-radius:12px; border:1px solid var(--line); background:#14110b; color:var(--text); font-size:17px; }
 .result { font-size:30px; font-weight:800; color:var(--gold); }
 [dir="rtl"] header, [dir="rtl"] .card, [dir="rtl"] .karat { text-align:right; }
+.row { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+button.ghost { background:transparent; color:var(--gold); border:1px solid var(--gold); }
+canvas { width:100%; height:auto; display:block; }
+.small-result { font-size:26px; }

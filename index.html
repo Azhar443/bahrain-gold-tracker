@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bahrain Gold Tracker</title>
+  <meta name="description" content="Live gold price in Bahrain dinar by karat, in English and Urdu." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div>
+        <p class="eyebrow" data-en="Bahrain · Live spot price" data-ur="بحرین · لائیو قیمت">Bahrain · Live spot price</p>
+        <h1 data-en="Gold Tracker" data-ur="گولڈ ٹریکر">Gold Tracker</h1>
+      </div>
+      <button id="langBtn" type="button">اردو</button>
+    </header>
+
+    <section class="hero card">
+      <p class="label" data-en="Gold (XAU) per troy ounce" data-ur="سونا فی ٹرائے اونس">Gold (XAU) per troy ounce</p>
+      <div class="price" id="ouncePrice">—</div>
+      <p class="muted"><span id="gramPrice">—</span> <span data-en="per gram (24K)" data-ur="فی گرام (24K)">per gram (24K)</span></p>
+      <p class="muted small" id="updated">Loading…</p>
+      <button id="refreshBtn" type="button" data-en="Refresh" data-ur="تازہ کریں">Refresh</button>
+    </section>
+
+    <section class="grid" id="karatGrid" aria-live="polite"></section>
+
+    <section class="card">
+      <h2 data-en="Calculator" data-ur="کیلکولیٹر">Calculator</h2>
+      <label>
+        <span data-en="Weight (grams)" data-ur="وزن (گرام)">Weight (grams)</span>
+        <input id="grams" type="number" min="0" step="0.01" value="10" />
+      </label>
+      <label>
+        <span data-en="Karat" data-ur="قیراط">Karat</span>
+        <select id="karat">
+          <option>24</option><option selected>22</option><option>21</option><option>18</option>
+        </select>
+      </label>
+      <p class="result" id="calcResult">—</p>
+      <p class="muted small" data-en="Spot value only. Shop prices may include making charges and premiums."
+         data-ur="یہ صرف اسپاٹ قیمت ہے۔ دکان کی قیمت میں بنائی اور پریمیم شامل ہو سکتا ہے۔">
+        Spot value only. Shop prices may include making charges and premiums.</p>
+    </section>
+
+    <footer class="muted small">
+      <span data-en="Data: Gold-API.com · USD/BHD 0.376 · Not investment advice."
+            data-ur="ڈیٹا: Gold-API.com · USD/BHD 0.376 · یہ سرمایہ کاری کا مشورہ نہیں ہے۔">
+        Data: Gold-API.com · USD/BHD 0.376 · Not investment advice.</span>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -51,11 +51,14 @@ function calculate() {
   const perGram = bhdPerGram(karat);
   if (perGram === null) { $("calcResult").textContent = "—"; return; }
   const spotValue = perGram * grams;
-  const total = spotValue * (1 + making / 100);
+  const makingAmt = spotValue * making / 100;
+  const vatAmt = $("vat").checked ? (spotValue + makingAmt) * 0.10 : 0;
+  const total = spotValue + makingAmt + vatAmt;
   $("calcResult").textContent = money(total, "BHD");
   $("calcDetail").textContent =
     `${t("Spot value", "اسپاٹ قیمت")}: ${money(spotValue, "BHD")}` +
-    (making ? ` · ${t("Making charge", "بنائی")}: ${money(total - spotValue, "BHD")}` : "") +
+    (making ? ` · ${t("Making charge", "بنائی")}: ${money(makingAmt, "BHD")}` : "") +
+    (vatAmt ? ` · VAT 10%: ${money(vatAmt, "BHD")}` : "") +
     ` · ${(grams / GRAMS_PER_TOLA).toFixed(3)} ${t("tola", "تولہ")}`;
 }
 
@@ -171,7 +174,7 @@ async function loadPrice() {
 }
 
 $("refreshBtn").addEventListener("click", loadPrice);
-["grams", "making"].forEach((id) => $(id).addEventListener("input", calculate));
+["grams", "making", "vat"].forEach((id) => { $(id).addEventListener("input", calculate); $(id).addEventListener("change", calculate); });
 $("karat").addEventListener("change", calculate);
 $("langBtn").addEventListener("click", () => {
   lang = lang === "en" ? "ur" : "en";

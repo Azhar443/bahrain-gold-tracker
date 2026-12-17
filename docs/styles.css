@@ -26,3 +26,5 @@ canvas { width:100%; height:auto; display:block; }
 .small-result { font-size:26px; }
 .affiliate-link { display:inline-block; background:var(--gold); color:#211806; font-weight:700; text-decoration:none; padding:12px 20px; border-radius:999px; }
 .affiliate-link:hover { filter:brightness(1.07); }
+
+.board { margin-top:8px; color:var(--gold); font-weight:700; font-size:.95rem; }

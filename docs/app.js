@@ -2,6 +2,9 @@ const GRAMS_PER_TROY_OUNCE = 31.1034768;
 const GRAMS_PER_TOLA = 11.6638038;
 const USD_TO_BHD = 0.376; // Bahraini dinar is pegged to the US dollar
 const KARATS = [24, 22, 21, 18];
+// Estimated Bahrain shop board rate as a multiple of spot, based on
+// published jeweller board rates vs spot (checked Dec 2026). Estimate only.
+const BOARD_FACTOR = { 24: 1.015, 22: 1.037, 21: 1.037, 18: 1.024 };
 const HISTORY_KEY = "gold-tracker-history-v1";
 const ALERT_KEY = "gold-tracker-alert-22k";
 
@@ -33,6 +36,7 @@ function render() {
       <div class="bd">${money(bhdPerGram(k), "BHD")}</div>
       <div class="muted">${t("per gram", "فی گرام")}</div>
       <div class="muted small">${money(bhdPerGram(k) * GRAMS_PER_TOLA, "BHD")} ${t("per tola", "فی تولہ")}</div>
+      <div class="board">${t("Shop board est.", "دکان بورڈ تقریباً")} ${money(bhdPerGram(k) * BOARD_FACTOR[k], "BHD")}/${t("g", "گرام")}</div>
     </article>`).join("");
   if (silverUsdPerOunce) {
     $("silverPrice").textContent = `${money(silverUsdPerOunce, "USD")} / oz`;
